@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+python-multipart
+keras
+pandas
+python-dotenv
+pillow
+google-genai
+scikit-learn

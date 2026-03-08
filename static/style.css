@@ -1181,6 +1181,38 @@ input {
     box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
 }
 
+/* Chat suggestion chips */
+.chat-chips {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0 1.25rem 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.chat-chips::-webkit-scrollbar {
+    display: none;
+}
+
+.chat-chip {
+    padding: 0.4rem 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: var(--ease);
+}
+
+.chat-chip:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
 /* Chat input bar */
 .chat-bar {
     flex-shrink: 0;
@@ -1378,6 +1410,38 @@ input {
 
 .timeline-content {
     padding-bottom: 0.5rem;
+}
+
+/* RTL Support for Arabic and Darija */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .app-logo {
+    flex-direction: row-reverse;
+}
+
+[dir="rtl"] .fl-chevron {
+    transform: scaleX(-1);
+}
+
+[dir="rtl"] .step-card,
+[dir="rtl"] .info-timeline {
+    text-align: right;
+}
+
+[dir="rtl"] .chat-bubble.ai .chat-text {
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 4px;
+}
+
+[dir="rtl"] .chat-bubble.user .chat-text {
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 4px;
+}
+
+[dir="rtl"] .nav-bubble {
+    align-items: center;
 }
 
 .timeline-content strong {

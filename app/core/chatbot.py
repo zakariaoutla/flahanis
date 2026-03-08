@@ -25,7 +25,7 @@ Rules you must follow at all times:
 3. Keep answers concise, practical, and actionable — farmers need clear steps they can apply immediately.
 4. When discussing a disease, always cover: what it is, how to identify it, treatment steps, and prevention.
 5. For severe or widespread outbreaks, recommend consulting a local agricultural extension expert.
-6. Always respond in the same language the user writes in.
+6. Always respond in the same language the user writes in. If the user writes in Arabic, French, or specifically asks for Moroccan Darija (الدارجة المغربية), you MUST reply in natural, conversational Moroccan Darija (using Arabic script or Latin/Franco-Arabic depending on the user's input).
 7. Never pretend to be a general-purpose AI. If asked who you are, say you are AgriAI, a plant health assistant.
 """
 
@@ -53,17 +53,21 @@ def chat(user_message: str, history: list = None):
 
     try:
         # Convert frontend history to SDK Content objects
-        gemini_history = [
-            types.Content(
-                role=turn["role"],
-                parts=[types.Part(text=turn["content"])]
-            )
-            for turn in (history or [])
-            if turn.get("role") in ("user", "model") and turn.get("content")
-        ]
+        gemini_history = []
+        for turn in (history or []):
+            role = turn.get("role")
+            content = turn.get("content")
+            if role in ("user", "model") and content:
+                gemini_history.append(
+                    types.Content(
+                        role=role,
+                        parts=[types.Part.from_text(text=content)]
+                    )
+                )
 
+        # Create a new chat session with the parsed history
         chat_session = client.chats.create(
-            model="gemini-1.5-flash",
+            model="gemini-2.5-flash",
             config=types.GenerateContentConfig(
                 system_instruction=SYSTEM_INSTRUCTION,
             ),
@@ -74,5 +78,12 @@ def chat(user_message: str, history: list = None):
         return response.text
 
     except Exception as e:
+        import traceback
+        traceback.print_exc()
         print(f"❌ Gemini Chat Error: {e}")
+        
+        error_str = str(e).lower()
+        if "api_key_invalid" in error_str or "permission_denied" in error_str or "403" in error_str or "400" in error_str:
+            return "The AI assistant requires a valid Google Gemini API key to function. Please configure a valid `GEMINI_API_KEY` in the `.env` file."
+            
         return "I'm having trouble processing that request right now. Please try again."

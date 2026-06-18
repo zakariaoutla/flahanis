@@ -30,5 +30,7 @@ async def predict_image(file: UploadFile = File(...)):
             "all_predictions": all_preds
         }
     except Exception as e:
-        print(f"❌ Prediction API Error: {e}")
+        import traceback
+        traceback.print_exc()
+        print(f"[ERROR] Prediction API Error: {e}")
         raise HTTPException(status_code=500, detail=f"Internal server error during prediction: {str(e)}")

@@ -22,11 +22,11 @@ def load_model():
     global model
     if model is None:
         if os.path.exists(MODEL_PATH):
-            print(f"🧠 Loading model from {MODEL_PATH} using Keras/Torch...")
+            print(f"[Model Loader] Loading model from {MODEL_PATH} using Keras/Torch...")
             model = keras.models.load_model(MODEL_PATH)
-            print("✅ Model loaded successfully!")
+            print("[Model Loader] Model loaded successfully!")
         else:
-            print(f"❌ Error: Model file {MODEL_PATH} not found!")
+            print(f"[Model Loader] Error: Model file {MODEL_PATH} not found!")
     return model
 
 def predict(image_bytes: bytes):

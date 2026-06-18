@@ -80,7 +80,7 @@ def chat(user_message: str, history: list = None):
     except Exception as e:
         import traceback
         traceback.print_exc()
-        print(f"❌ Gemini Chat Error: {e}")
+        print(f"[ERROR] Gemini Chat Error: {e}")
         
         error_str = str(e).lower()
         if "api_key_invalid" in error_str or "permission_denied" in error_str or "403" in error_str or "400" in error_str:
